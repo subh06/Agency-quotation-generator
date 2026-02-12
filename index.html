@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Agency Quotation Generator</title>
+    <title>Caraline Studios - Quotation Generator</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -19,7 +19,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #A63D40 0%, #FF9E85 50%, #273C2C 100%);
             min-height: 100vh;
             padding: 10px;
         }
@@ -81,7 +81,7 @@
         }
 
         .card h2 {
-            color: #667eea;
+            color: #273C2C;
             margin-bottom: 20px;
             font-size: clamp(1.4rem, 4vw, 1.8rem);
             font-weight: 700;
@@ -127,8 +127,8 @@
         textarea:focus,
         select:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #273C2C;
+            box-shadow: 0 0 0 3px rgba(39, 60, 44, 0.1);
         }
 
         textarea {
@@ -151,7 +151,7 @@
         }
 
         .service-section h3 {
-            color: #667eea;
+            color: #273C2C;
             margin-bottom: 16px;
             font-size: clamp(1.1rem, 3vw, 1.3rem);
             font-weight: 600;
@@ -173,7 +173,7 @@
 
         .service-item-custom:hover,
         .service-item-custom:focus-within {
-            border-color: #667eea;
+            border-color: #B4DC7F;
         }
 
         .checkbox-item {
@@ -188,7 +188,7 @@
             height: 22px;
             cursor: pointer;
             flex-shrink: 0;
-            accent-color: #667eea;
+            accent-color: #273C2C;
         }
 
         @media (max-width: 767px) {
@@ -289,7 +289,7 @@
         }
 
         button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #273C2C 0%, #B4DC7F 100%);
             color: white;
             border: none;
             padding: 16px 24px;
@@ -306,7 +306,7 @@
 
         button:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 6px 20px rgba(39, 60, 44, 0.4);
         }
 
         button:active:not(:disabled) {
@@ -341,7 +341,7 @@
         }
 
         .quotation-output::-webkit-scrollbar-thumb {
-            background: #667eea;
+            background: #273C2C;
             border-radius: 10px;
         }
 
@@ -350,7 +350,7 @@
         }
 
         .quotation-header {
-            border-bottom: 3px solid #667eea;
+            border-bottom: 3px solid #273C2C;
             padding-bottom: 16px;
             margin-bottom: 20px;
         }
@@ -406,12 +406,12 @@
         .service-item strong {
             font-size: clamp(0.95rem, 2.5vw, 1.1rem);
             white-space: nowrap;
-            color: #667eea;
+            color: #273C2C;
             font-weight: 700;
         }
 
         .total-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #273C2C 0%, #B4DC7F 100%);
             color: white;
             padding: 20px;
             border-radius: 10px;
@@ -449,19 +449,19 @@
         }
 
         .copy-btn {
-            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            background: linear-gradient(135deg, #B4DC7F 0%, #A63D40 100%);
         }
 
         .copy-btn:hover {
-            background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+            background: linear-gradient(135deg, #a5cd70 0%, #8f3437 100%);
         }
 
         .download-btn {
-            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            background: linear-gradient(135deg, #FF9E85 0%, #273C2C 100%);
         }
 
         .download-btn:hover {
-            background: linear-gradient(135deg, #138496 0%, #0e6674 100%);
+            background: linear-gradient(135deg, #ff8f76 0%, #1f2e22 100%);
         }
 
         .hidden {
@@ -498,7 +498,7 @@
 
         /* Better mobile tap highlights */
         * {
-            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.2);
+            -webkit-tap-highlight-color: rgba(180, 220, 127, 0.2);
         }
 
         /* Accessibility improvements */
@@ -533,8 +533,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🎯 Agency Quotation Generator</h1>
-            <p>Create professional quotations in seconds</p>
+            <h1>🎨 Caraline Studios</h1>
+            <p>Professional Quotation Generator</p>
         </div>
 
         <div class="main-content">
@@ -1006,7 +1006,7 @@
                         <div id="customPackageItems">
                             <!-- Custom items will be added here -->
                         </div>
-                        <button type="button" onclick="addCustomPackageItem()" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); margin-top: 10px;">+ Add Custom Item</button>
+                        <button type="button" onclick="addCustomPackageItem()" style="background: linear-gradient(135deg, #FF9E85 0%, #A63D40 100%); margin-top: 10px;">+ Add Custom Item</button>
                     </div>
 
                     <div class="form-group">
@@ -1390,6 +1390,11 @@
             const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
             
             let quotationHTML = `
+                <div style="text-align: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #E4E3D3;">
+                    <h1 style="color: #273C2C; font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 6px; font-weight: 700;">Caraline Studios</h1>
+                    <p style="color: #666; font-size: clamp(0.85rem, 2vw, 0.95rem); font-style: italic;">Creative Excellence, Delivered</p>
+                </div>
+                
                 <div class="quotation-header">
                     <h2>QUOTATION</h2>
                     <p><strong>Date:</strong> ${today}</p>
@@ -1405,7 +1410,7 @@
                     <p><strong>Project Duration:</strong> ${duration === 'one-time' ? 'One-Time Project' : duration + ' Month(s)'}</p>
                 </div>
 
-                <h3 style="color: #667eea; margin: 20px 0; font-size: clamp(1.2rem, 3vw, 1.4rem);">Services Breakdown</h3>
+                <h3 style="color: #273C2C; margin: 20px 0; font-size: clamp(1.2rem, 3vw, 1.4rem);">Services Breakdown</h3>
                 <div class="service-list">
             `;
 
@@ -1463,7 +1468,7 @@
                     </div>
 
                     <div style="margin-top: 24px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
-                        <h4 style="color: #667eea; margin-bottom: 12px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Payment Terms:</h4>
+                        <h4 style="color: #273C2C; margin-bottom: 12px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Payment Terms:</h4>
                         <ul style="margin-left: 20px; line-height: 1.8; font-size: clamp(0.875rem, 2vw, 1rem);">
                             <li>50% deposit required to begin work</li>
                             <li>Remaining 50% due upon project completion</li>
@@ -1478,6 +1483,58 @@
                 <div style="margin-top: 20px; text-align: center; color: #666; padding: 16px; font-size: clamp(0.85rem, 2vw, 0.95rem);">
                     <p>This quotation is valid for 30 days from the date of issue.</p>
                     <p style="margin-top: 8px;">Thank you for considering our services!</p>
+                </div>
+
+                <div style="margin-top: 40px; padding: 24px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #273C2C;">
+                    <h4 style="color: #273C2C; margin-bottom: 20px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Signature & Acceptance</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                        <div>
+                            <p style="margin-bottom: 40px; font-size: clamp(0.875rem, 2vw, 1rem);"><strong>Caraline Studios</strong></p>
+                            <div style="border-top: 2px solid #273C2C; padding-top: 8px;">
+                                <p style="font-size: clamp(0.8rem, 2vw, 0.9rem); color: #666;">Authorized Signature</p>
+                                <p style="font-size: clamp(0.75rem, 1.8vw, 0.85rem); color: #666; margin-top: 4px;">Date: _____________</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 40px; font-size: clamp(0.875rem, 2vw, 1rem);"><strong>Client Approval</strong></p>
+                            <div style="border-top: 2px solid #273C2C; padding-top: 8px;">
+                                <p style="font-size: clamp(0.8rem, 2vw, 0.9rem); color: #666;">Client Signature</p>
+                                <p style="font-size: clamp(0.75rem, 1.8vw, 0.85rem); color: #666; margin-top: 4px;">Date: _____________</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px; border: 2px solid #E4E3D3;">
+                    <h4 style="color: #273C2C; margin-bottom: 12px; text-align: center; font-size: clamp(0.95rem, 2.5vw, 1.05rem);">Caraline Studios Brand Colors</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; margin-top: 15px;">
+                        <div style="text-align: center;">
+                            <div style="background: #A63D40; height: 60px; border-radius: 8px; margin-bottom: 6px;"></div>
+                            <p style="font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #666; font-family: monospace;">#A63D40</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #FF9E85; height: 60px; border-radius: 8px; margin-bottom: 6px;"></div>
+                            <p style="font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #666; font-family: monospace;">#FF9E85</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #273C2C; height: 60px; border-radius: 8px; margin-bottom: 6px;"></div>
+                            <p style="font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #666; font-family: monospace;">#273C2C</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #B4DC7F; height: 60px; border-radius: 8px; margin-bottom: 6px;"></div>
+                            <p style="font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #666; font-family: monospace;">#B4DC7F</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #E4E3D3; height: 60px; border-radius: 8px; margin-bottom: 6px;"></div>
+                            <p style="font-size: clamp(0.7rem, 1.8vw, 0.8rem); color: #666; font-family: monospace;">#E4E3D3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center; padding: 20px; border-top: 2px solid #E4E3D3;">
+                    <h3 style="color: #273C2C; font-size: clamp(1.2rem, 3vw, 1.5rem); margin-bottom: 8px;">Caraline Studios</h3>
+                    <p style="color: #666; font-size: clamp(0.85rem, 2vw, 0.95rem); margin-bottom: 4px;">Creative Excellence, Delivered</p>
+                    <p style="color: #999; font-size: clamp(0.75rem, 1.8vw, 0.85rem);">Video Editing • Marketing • Web Design • Branding • 3D Visualization</p>
                 </div>
             `;
 
