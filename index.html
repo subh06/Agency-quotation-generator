@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Agency Quotation Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0.95;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                padding: 30px;
+                border-radius: 16px;
+            }
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px; /* Prevents zoom on iOS */
+            transition: all 0.2s ease;
+            background: white;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 40px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .service-section {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .service-section {
+                padding: 20px;
+            }
+        }
+
+        .service-section h3 {
+            color: #667eea;
+            margin-bottom: 16px;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 600;
+        }
+
+        .service-section p {
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            color: #666;
+        }
+
+        .service-item-custom {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 2px solid #e0e0e0;
+            transition: border-color 0.2s;
+        }
+
+        .service-item-custom:hover,
+        .service-item-custom:focus-within {
+            border-color: #667eea;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+            accent-color: #667eea;
+        }
+
+        @media (max-width: 767px) {
+            .checkbox-item input[type="checkbox"] {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            user-select: none;
+        }
+
+        .price-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .price-input-group label {
+            margin: 0;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: #666;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .price-input-group input {
+            width: 110px;
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        @media (min-width: 640px) {
+            .price-input-group input {
+                width: 130px;
+            }
+        }
+
+        .custom-package-item {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 2px solid #2196F3;
+        }
+
+        .custom-package-inputs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .custom-package-inputs {
+                grid-template-columns: 2fr 1fr 100px 44px;
+                gap: 10px;
+                align-items: end;
+            }
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 48px;
+            width: 100%;
+            transition: all 0.2s;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (min-width: 640px) {
+            .remove-btn {
+                width: 44px;
+                padding: 10px;
+            }
+        }
+
+        .remove-btn:hover {
+            background: #d32f2f;
+            transform: scale(1.05);
+        }
+
+        .remove-btn:active {
+            transform: scale(0.98);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 52px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .quotation-output {
+            background: white;
+        }
+
+        @media (min-width: 1024px) {
+            .quotation-output {
+                max-height: 85vh;
+                overflow-y: auto;
+                position: sticky;
+                top: 20px;
+            }
+        }
+
+        .quotation-output::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .quotation-output::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .quotation-output::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .quotation-content {
+            line-height: 1.7;
+        }
+
+        .quotation-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quotation-header h2 {
+            color: #333;
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            margin-bottom: 12px;
+        }
+
+        .quotation-header p {
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .client-info {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .client-info p {
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .service-list {
+            margin: 20px 0;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #e0e0e0;
+            gap: 16px;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item span {
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            color: #333;
+            flex: 1;
+        }
+
+        .service-item strong {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            white-space: nowrap;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 24px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            gap: 12px;
+        }
+
+        .total-row.grand-total {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            font-weight: 700;
+            padding-top: 16px;
+            margin-top: 8px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .action-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #138496 0%, #0e6674 100%);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Loading state */
+        .loading-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .loading-text::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Smooth transitions for mobile */
+        @media (prefers-reduced-motion: no-preference) {
+            * {
+                transition: background-color 0.2s ease, border-color 0.2s ease;
+            }
+        }
+
+        /* Better mobile tap highlights */
+        * {
+            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.2);
+        }
+
+        /* Accessibility improvements */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Agency Quotation Generator</h1>
+            <p>Create professional quotations in seconds</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Input Form -->
+            <div class="card">
+                <h2>Client Details</h2>
+                <form id="quotationForm">
+                    <div class="form-group">
+                        <label for="clientName">Client Name *</label>
+                        <input type="text" id="clientName" required autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientEmail">Client Email</label>
+                        <input type="email" id="clientEmail" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brandName">Brand/Company Name *</label>
+                        <input type="text" id="brandName" required autocomplete="organization">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="niche">Niche/Industry *</label>
+                        <input type="text" id="niche" placeholder="e.g., E-commerce, SaaS, Fashion" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currency">Currency *</label>
+                        <select id="currency">
+                            <option value="USD">USD ($) - US Dollar</option>
+                            <option value="INR">INR (₹) - Indian Rupee</option>
+                            <option value="EUR">EUR (€) - Euro</option>
+                            <option value="GBP">GBP (£) - British Pound</option>
+                        </select>
+                    </div>
+
+                    <!-- Video Editing Services -->
+                    <div class="service-section">
+                        <h3>📹 Video Editing Services</h3>
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="shortFormVideo">
+                                <label for="shortFormVideo">Short-form Videos</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per video:</label>
+                                <input type="number" id="shortFormVideoPrice" placeholder="500" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="shortFormVideoQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="longFormVideo">
+                                <label for="longFormVideo">Long-form Videos</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per video:</label>
+                                <input type="number" id="longFormVideoPrice" placeholder="1500" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="longFormVideoQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="socialMediaVideo">
+                                <label for="socialMediaVideo">Social Media Clips</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per video:</label>
+                                <input type="number" id="socialMediaVideoPrice" placeholder="300" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="socialMediaVideoQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="promoVideo">
+                                <label for="promoVideo">Promotional Videos</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per video:</label>
+                                <input type="number" id="promoVideoPrice" placeholder="2000" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="promoVideoQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="animatedVideo">
+                                <label for="animatedVideo">Animated Explainers</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per video:</label>
+                                <input type="number" id="animatedVideoPrice" placeholder="2500" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="animatedVideoQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marketing Services -->
+                    <div class="service-section">
+                        <h3>📱 Marketing Services</h3>
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="socialMediaMgmt">
+                                <label for="socialMediaMgmt">Social Media Management</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="socialMediaMgmtPrice" placeholder="1200" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="contentCreation">
+                                <label for="contentCreation">Content Creation</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="contentCreationPrice" placeholder="800" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="seoOptimization">
+                                <label for="seoOptimization">SEO Optimization</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="seoOptimizationPrice" placeholder="1000" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emailMarketing">
+                                <label for="emailMarketing">Email Marketing</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="emailMarketingPrice" placeholder="600" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="paidAds">
+                                <label for="paidAds">Paid Ads Management</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="paidAdsPrice" placeholder="1500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="brandStrategy">
+                                <label for="brandStrategy">Brand Strategy (One-time)</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="brandStrategyPrice" placeholder="2000" min="0" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Website Services -->
+                    <div class="service-section">
+                        <h3>🌐 Website Services</h3>
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="landingPage">
+                                <label for="landingPage">Landing Page</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="landingPagePrice" placeholder="1500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="businessWebsite">
+                                <label for="businessWebsite">Business Website</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="businessWebsitePrice" placeholder="3500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ecommerce">
+                                <label for="ecommerce">E-commerce Store</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="ecommercePrice" placeholder="5000" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="customWebApp">
+                                <label for="customWebApp">Custom Web App</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="customWebAppPrice" placeholder="8000" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="websiteMaintenance">
+                                <label for="websiteMaintenance">Website Maintenance</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="websiteMaintenancePrice" placeholder="300" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="redesign">
+                                <label for="redesign">Website Redesign</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="redesignPrice" placeholder="2500" min="0" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graphic Design & Branding Services -->
+                    <div class="service-section">
+                        <h3>🎨 Graphic Design & Branding</h3>
+                        
+                        <!-- Logo & Brand Identity -->
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="logoDesign">
+                                <label for="logoDesign">Logo Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="logoDesignPrice" placeholder="800" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="brandIdentity">
+                                <label for="brandIdentity">Complete Brand Identity Package</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="brandIdentityPrice" placeholder="2500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="brandGuidelines">
+                                <label for="brandGuidelines">Brand Guidelines Document</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="brandGuidelinesPrice" placeholder="1200" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <!-- Print & Marketing Materials -->
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="businessCards">
+                                <label for="businessCards">Business Cards Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="businessCardsPrice" placeholder="200" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="brochureDesign">
+                                <label for="brochureDesign">Brochure/Flyer Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="brochureDesignPrice" placeholder="400" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="packagingDesign">
+                                <label for="packagingDesign">Packaging Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="packagingDesignPrice" placeholder="1500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <!-- Social Media Graphics -->
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="socialMediaGraphics">
+                                <label for="socialMediaGraphics">Social Media Graphics</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price/month:</label>
+                                <input type="number" id="socialMediaGraphicsPrice" placeholder="600" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="thumbnailDesign">
+                                <label for="thumbnailDesign">YouTube Thumbnail Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per design:</label>
+                                <input type="number" id="thumbnailDesignPrice" placeholder="50" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="thumbnailDesignQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="posterDesign">
+                                <label for="posterDesign">Poster/Banner Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="posterDesignPrice" placeholder="300" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <!-- Illustrations & Custom Graphics -->
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="illustrations">
+                                <label for="illustrations">Custom Illustrations</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="illustrationsPrice" placeholder="500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="infographics">
+                                <label for="infographics">Infographic Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="infographicsPrice" placeholder="400" min="0" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Design & Product Visualization -->
+                    <div class="service-section">
+                        <h3>🎬 3D Design & Product Visualization</h3>
+                        
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="product3DRender">
+                                <label for="product3DRender">3D Product Rendering</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per render:</label>
+                                <input type="number" id="product3DRenderPrice" placeholder="800" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="product3DRenderQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="productVisualization">
+                                <label for="productVisualization">360° Product Visualization</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="productVisualizationPrice" placeholder="1500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="product3DAd">
+                                <label for="product3DAd">3D Product Advertisement</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="product3DAdPrice" placeholder="2000" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="3DAnimation">
+                                <label for="3DAnimation">3D Product Animation</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="3DAnimationPrice" placeholder="3000" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="3DModeling">
+                                <label for="3DModeling">3D Modeling (Custom)</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="3DModelingPrice" placeholder="1200" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="architecturalRender">
+                                <label for="architecturalRender">Architectural Rendering</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price:</label>
+                                <input type="number" id="architecturalRenderPrice" placeholder="2500" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="service-item-custom">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mockupDesign">
+                                <label for="mockupDesign">Product Mockup Design</label>
+                            </div>
+                            <div class="price-input-group">
+                                <label>Price per mockup:</label>
+                                <input type="number" id="mockupDesignPrice" placeholder="150" min="0" step="0.01">
+                                <label>Quantity:</label>
+                                <input type="number" id="mockupDesignQty" placeholder="0" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Package Builder -->
+                    <div class="service-section" style="background: #e3f2fd;">
+                        <h3>📦 Custom Package Builder</h3>
+                        <p style="margin-bottom: 15px;">Create custom service packages with your own items and pricing</p>
+                        <div id="customPackageItems">
+                            <!-- Custom items will be added here -->
+                        </div>
+                        <button type="button" onclick="addCustomPackageItem()" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); margin-top: 10px;">+ Add Custom Item</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDuration">Project Duration</label>
+                        <select id="projectDuration">
+                            <option value="one-time">One-Time Project</option>
+                            <option value="1">1 Month</option>
+                            <option value="3">3 Months</option>
+                            <option value="6">6 Months</option>
+                            <option value="12">12 Months</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discount">Discount (%)</label>
+                        <input type="number" id="discount" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalNotes">Additional Notes/Requirements</label>
+                        <textarea id="additionalNotes" placeholder="Any special requirements or custom services..."></textarea>
+                    </div>
+
+                    <button type="submit">Generate Quotation</button>
+                </form>
+            </div>
+
+            <!-- Quotation Output -->
+            <div class="card quotation-output hidden" id="quotationOutput">
+                <div class="quotation-content" id="quotationContent">
+                    <!-- Generated quotation will appear here -->
+                </div>
+                <div class="action-buttons">
+                    <button class="copy-btn" onclick="copyQuotation()">📋 Copy to Clipboard</button>
+                    <button class="download-btn" onclick="downloadQuotation()">📥 Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let customPackageCounter = 0;
+        
+        // Currency conversion rates (base: USD)
+        const currencyRates = {
+            USD: { symbol: '$', rate: 1, name: 'US Dollar' },
+            INR: { symbol: '₹', rate: 83.12, name: 'Indian Rupee' },
+            EUR: { symbol: '€', rate: 0.92, name: 'Euro' },
+            GBP: { symbol: '£', rate: 0.79, name: 'British Pound' }
+        };
+
+        function getCurrencyInfo() {
+            const currency = document.getElementById('currency').value;
+            return currencyRates[currency];
+        }
+
+        function formatPrice(amount) {
+            const currencyInfo = getCurrencyInfo();
+            const convertedAmount = amount * currencyInfo.rate;
+            return `${currencyInfo.symbol}${convertedAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function addCustomPackageItem() {
+            customPackageCounter++;
+            const container = document.getElementById('customPackageItems');
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'custom-package-item';
+            itemDiv.id = `customItem${customPackageCounter}`;
+            itemDiv.innerHTML = `
+                <div class="custom-package-inputs">
+                    <div class="form-group" style="margin: 0;">
+                        <label>Service Name</label>
+                        <input type="text" class="custom-service-name" placeholder="e.g., Logo Design">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Price</label>
+                        <input type="number" class="custom-service-price" placeholder="1000" min="0" step="0.01">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Type</label>
+                        <select class="custom-service-type">
+                            <option value="one-time">One-time</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <button type="button" class="remove-btn" onclick="removeCustomPackageItem(${customPackageCounter})" aria-label="Remove custom item">×</button>
+                </div>
+            `;
+            container.appendChild(itemDiv);
+        }
+
+        function removeCustomPackageItem(id) {
+            const item = document.getElementById(`customItem${id}`);
+            if (item) {
+                item.remove();
+            }
+        }
+
+        document.getElementById('quotationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateQuotation();
+        });
+
+        function generateQuotation() {
+            const clientName = document.getElementById('clientName').value;
+            const clientEmail = document.getElementById('clientEmail').value;
+            const brandName = document.getElementById('brandName').value;
+            const niche = document.getElementById('niche').value;
+            const duration = document.getElementById('projectDuration').value;
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const additionalNotes = document.getElementById('additionalNotes').value;
+            const currencyInfo = getCurrencyInfo();
+
+            let services = [];
+            let monthlyServices = [];
+            let oneTimeServices = [];
+
+            // Video Editing Services
+            const videoServices = [
+                { id: 'shortFormVideo', name: 'Short-form Videos', priceId: 'shortFormVideoPrice', qtyId: 'shortFormVideoQty' },
+                { id: 'longFormVideo', name: 'Long-form Videos', priceId: 'longFormVideoPrice', qtyId: 'longFormVideoQty' },
+                { id: 'socialMediaVideo', name: 'Social Media Clips', priceId: 'socialMediaVideoPrice', qtyId: 'socialMediaVideoQty' },
+                { id: 'promoVideo', name: 'Promotional Videos', priceId: 'promoVideoPrice', qtyId: 'promoVideoQty' },
+                { id: 'animatedVideo', name: 'Animated Explainers', priceId: 'animatedVideoPrice', qtyId: 'animatedVideoQty' }
+            ];
+
+            videoServices.forEach(service => {
+                const checkbox = document.getElementById(service.id);
+                const priceInput = document.getElementById(service.priceId);
+                const qtyInput = document.getElementById(service.qtyId);
+                
+                if (checkbox.checked) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    const qty = parseInt(qtyInput.value) || 1;
+                    const totalPrice = price * qty;
+                    
+                    if (price > 0 && qty > 0) {
+                        services.push({
+                            name: `${service.name} (${qty} video${qty > 1 ? 's' : ''})`,
+                            price: totalPrice,
+                            monthly: true
+                        });
+                        monthlyServices.push({ name: `${service.name} (${qty} video${qty > 1 ? 's' : ''})`, price: totalPrice });
+                    }
+                }
+            });
+
+            // Marketing Services (Monthly)
+            const marketingServices = [
+                { id: 'socialMediaMgmt', name: 'Social Media Management', priceId: 'socialMediaMgmtPrice' },
+                { id: 'contentCreation', name: 'Content Creation', priceId: 'contentCreationPrice' },
+                { id: 'seoOptimization', name: 'SEO Optimization', priceId: 'seoOptimizationPrice' },
+                { id: 'emailMarketing', name: 'Email Marketing', priceId: 'emailMarketingPrice' },
+                { id: 'paidAds', name: 'Paid Ads Management', priceId: 'paidAdsPrice' }
+            ];
+
+            marketingServices.forEach(service => {
+                const checkbox = document.getElementById(service.id);
+                const priceInput = document.getElementById(service.priceId);
+                
+                if (checkbox.checked) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    if (price > 0) {
+                        services.push({
+                            name: service.name,
+                            price: price,
+                            monthly: true
+                        });
+                        monthlyServices.push({ name: service.name, price: price });
+                    }
+                }
+            });
+
+            // Brand Strategy (One-time)
+            if (document.getElementById('brandStrategy').checked) {
+                const price = parseFloat(document.getElementById('brandStrategyPrice').value) || 0;
+                if (price > 0) {
+                    services.push({
+                        name: 'Brand Strategy (One-time)',
+                        price: price,
+                        monthly: false
+                    });
+                    oneTimeServices.push({ name: 'Brand Strategy', price: price });
+                }
+            }
+
+            // Website Services (One-time)
+            const websiteServices = [
+                { id: 'landingPage', name: 'Landing Page Development', priceId: 'landingPagePrice' },
+                { id: 'businessWebsite', name: 'Business Website Development', priceId: 'businessWebsitePrice' },
+                { id: 'ecommerce', name: 'E-commerce Store Development', priceId: 'ecommercePrice' },
+                { id: 'customWebApp', name: 'Custom Web Application', priceId: 'customWebAppPrice' },
+                { id: 'redesign', name: 'Website Redesign', priceId: 'redesignPrice' }
+            ];
+
+            websiteServices.forEach(service => {
+                const checkbox = document.getElementById(service.id);
+                const priceInput = document.getElementById(service.priceId);
+                
+                if (checkbox.checked) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    if (price > 0) {
+                        services.push({
+                            name: service.name,
+                            price: price,
+                            monthly: false
+                        });
+                        oneTimeServices.push({ name: service.name, price: price });
+                    }
+                }
+            });
+
+            // Website Maintenance (Monthly)
+            if (document.getElementById('websiteMaintenance').checked) {
+                const price = parseFloat(document.getElementById('websiteMaintenancePrice').value) || 0;
+                if (price > 0) {
+                    services.push({
+                        name: 'Website Maintenance',
+                        price: price,
+                        monthly: true
+                    });
+                    monthlyServices.push({ name: 'Website Maintenance', price: price });
+                }
+            }
+
+            // Graphic Design & Branding Services (One-time)
+            const graphicDesignServices = [
+                { id: 'logoDesign', name: 'Logo Design', priceId: 'logoDesignPrice' },
+                { id: 'brandIdentity', name: 'Complete Brand Identity Package', priceId: 'brandIdentityPrice' },
+                { id: 'brandGuidelines', name: 'Brand Guidelines Document', priceId: 'brandGuidelinesPrice' },
+                { id: 'businessCards', name: 'Business Cards Design', priceId: 'businessCardsPrice' },
+                { id: 'brochureDesign', name: 'Brochure/Flyer Design', priceId: 'brochureDesignPrice' },
+                { id: 'packagingDesign', name: 'Packaging Design', priceId: 'packagingDesignPrice' },
+                { id: 'posterDesign', name: 'Poster/Banner Design', priceId: 'posterDesignPrice' },
+                { id: 'illustrations', name: 'Custom Illustrations', priceId: 'illustrationsPrice' },
+                { id: 'infographics', name: 'Infographic Design', priceId: 'infographicsPrice' }
+            ];
+
+            graphicDesignServices.forEach(service => {
+                const checkbox = document.getElementById(service.id);
+                const priceInput = document.getElementById(service.priceId);
+                
+                if (checkbox.checked) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    if (price > 0) {
+                        services.push({
+                            name: service.name,
+                            price: price,
+                            monthly: false
+                        });
+                        oneTimeServices.push({ name: service.name, price: price });
+                    }
+                }
+            });
+
+            // Social Media Graphics (Monthly)
+            if (document.getElementById('socialMediaGraphics').checked) {
+                const price = parseFloat(document.getElementById('socialMediaGraphicsPrice').value) || 0;
+                if (price > 0) {
+                    services.push({
+                        name: 'Social Media Graphics',
+                        price: price,
+                        monthly: true
+                    });
+                    monthlyServices.push({ name: 'Social Media Graphics', price: price });
+                }
+            }
+
+            // Thumbnail Design (with quantity)
+            if (document.getElementById('thumbnailDesign').checked) {
+                const price = parseFloat(document.getElementById('thumbnailDesignPrice').value) || 0;
+                const qty = parseInt(document.getElementById('thumbnailDesignQty').value) || 1;
+                const totalPrice = price * qty;
+                
+                if (price > 0 && qty > 0) {
+                    services.push({
+                        name: `YouTube Thumbnail Design (${qty} design${qty > 1 ? 's' : ''})`,
+                        price: totalPrice,
+                        monthly: false
+                    });
+                    oneTimeServices.push({ name: `YouTube Thumbnail Design (${qty} design${qty > 1 ? 's' : ''})`, price: totalPrice });
+                }
+            }
+
+            // 3D Design & Product Visualization Services (One-time)
+            const threeDServices = [
+                { id: 'productVisualization', name: '360° Product Visualization', priceId: 'productVisualizationPrice' },
+                { id: 'product3DAd', name: '3D Product Advertisement', priceId: 'product3DAdPrice' },
+                { id: '3DAnimation', name: '3D Product Animation', priceId: '3DAnimationPrice' },
+                { id: '3DModeling', name: '3D Modeling (Custom)', priceId: '3DModelingPrice' },
+                { id: 'architecturalRender', name: 'Architectural Rendering', priceId: 'architecturalRenderPrice' }
+            ];
+
+            threeDServices.forEach(service => {
+                const checkbox = document.getElementById(service.id);
+                const priceInput = document.getElementById(service.priceId);
+                
+                if (checkbox.checked) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    if (price > 0) {
+                        services.push({
+                            name: service.name,
+                            price: price,
+                            monthly: false
+                        });
+                        oneTimeServices.push({ name: service.name, price: price });
+                    }
+                }
+            });
+
+            // 3D Product Rendering (with quantity)
+            if (document.getElementById('product3DRender').checked) {
+                const price = parseFloat(document.getElementById('product3DRenderPrice').value) || 0;
+                const qty = parseInt(document.getElementById('product3DRenderQty').value) || 1;
+                const totalPrice = price * qty;
+                
+                if (price > 0 && qty > 0) {
+                    services.push({
+                        name: `3D Product Rendering (${qty} render${qty > 1 ? 's' : ''})`,
+                        price: totalPrice,
+                        monthly: false
+                    });
+                    oneTimeServices.push({ name: `3D Product Rendering (${qty} render${qty > 1 ? 's' : ''})`, price: totalPrice });
+                }
+            }
+
+            // Product Mockup Design (with quantity)
+            if (document.getElementById('mockupDesign').checked) {
+                const price = parseFloat(document.getElementById('mockupDesignPrice').value) || 0;
+                const qty = parseInt(document.getElementById('mockupDesignQty').value) || 1;
+                const totalPrice = price * qty;
+                
+                if (price > 0 && qty > 0) {
+                    services.push({
+                        name: `Product Mockup Design (${qty} mockup${qty > 1 ? 's' : ''})`,
+                        price: totalPrice,
+                        monthly: false
+                    });
+                    oneTimeServices.push({ name: `Product Mockup Design (${qty} mockup${qty > 1 ? 's' : ''})`, price: totalPrice });
+                }
+            }
+
+            // Custom Package Items
+            const customItems = document.querySelectorAll('.custom-package-item');
+            customItems.forEach(item => {
+                const name = item.querySelector('.custom-service-name').value;
+                const price = parseFloat(item.querySelector('.custom-service-price').value) || 0;
+                const type = item.querySelector('.custom-service-type').value;
+                
+                if (name && price > 0) {
+                    const isMonthly = type === 'monthly';
+                    services.push({
+                        name: name + (isMonthly ? ' (Monthly)' : ' (One-time)'),
+                        price: price,
+                        monthly: isMonthly
+                    });
+                    
+                    if (isMonthly) {
+                        monthlyServices.push({ name: name, price: price });
+                    } else {
+                        oneTimeServices.push({ name: name, price: price });
+                    }
+                }
+            });
+
+            // Calculate totals
+            let monthlyTotal = monthlyServices.reduce((sum, service) => sum + service.price, 0);
+            let oneTimeTotal = oneTimeServices.reduce((sum, service) => sum + service.price, 0);
+
+            let finalTotal = oneTimeTotal;
+            if (duration !== 'one-time' && monthlyTotal > 0) {
+                finalTotal += monthlyTotal * parseInt(duration);
+            } else if (duration === 'one-time' && monthlyTotal > 0) {
+                finalTotal += monthlyTotal;
+            }
+
+            const discountAmount = (finalTotal * discount) / 100;
+            const grandTotal = finalTotal - discountAmount;
+
+            // Generate quotation HTML
+            const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            let quotationHTML = `
+                <div class="quotation-header">
+                    <h2>QUOTATION</h2>
+                    <p><strong>Date:</strong> ${today}</p>
+                    <p><strong>Quotation #:</strong> QT-${Date.now().toString().slice(-6)}</p>
+                    <p><strong>Currency:</strong> ${currencyInfo.name} (${currencyInfo.symbol})</p>
+                </div>
+
+                <div class="client-info">
+                    <p><strong>Client:</strong> ${clientName}</p>
+                    ${clientEmail ? `<p><strong>Email:</strong> ${clientEmail}</p>` : ''}
+                    <p><strong>Brand:</strong> ${brandName}</p>
+                    <p><strong>Industry:</strong> ${niche}</p>
+                    <p><strong>Project Duration:</strong> ${duration === 'one-time' ? 'One-Time Project' : duration + ' Month(s)'}</p>
+                </div>
+
+                <h3 style="color: #667eea; margin: 20px 0; font-size: clamp(1.2rem, 3vw, 1.4rem);">Services Breakdown</h3>
+                <div class="service-list">
+            `;
+
+            if (services.length === 0) {
+                quotationHTML += `
+                    <div style="padding: 20px; text-align: center; color: #666;">
+                        <p>No services selected. Please select at least one service and add pricing.</p>
+                    </div>
+                `;
+            } else {
+                services.forEach(service => {
+                    quotationHTML += `
+                        <div class="service-item">
+                            <span>${service.name}</span>
+                            <strong>${formatPrice(service.price)}</strong>
+                        </div>
+                    `;
+                });
+            }
+
+            quotationHTML += `</div>`;
+
+            if (additionalNotes) {
+                quotationHTML += `
+                    <div style="margin: 20px 0; padding: 16px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <h4 style="color: #856404; margin-bottom: 8px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Additional Notes:</h4>
+                        <p style="color: #856404; white-space: pre-wrap; font-size: clamp(0.875rem, 2vw, 1rem);">${additionalNotes}</p>
+                    </div>
+                `;
+            }
+
+            if (services.length > 0) {
+                quotationHTML += `
+                    <div class="total-section">
+                        ${monthlyTotal > 0 ? `<div class="total-row">
+                            <span>Monthly Recurring Total:</span>
+                            <span>${formatPrice(monthlyTotal)}/month</span>
+                        </div>` : ''}
+                        ${oneTimeTotal > 0 ? `<div class="total-row">
+                            <span>One-Time Services:</span>
+                            <span>${formatPrice(oneTimeTotal)}</span>
+                        </div>` : ''}
+                        ${duration !== 'one-time' && monthlyTotal > 0 ? `<div class="total-row">
+                            <span>Total for ${duration} Month(s):</span>
+                            <span>${formatPrice(finalTotal)}</span>
+                        </div>` : ''}
+                        ${discount > 0 ? `<div class="total-row">
+                            <span>Discount (${discount}%):</span>
+                            <span>-${formatPrice(discountAmount)}</span>
+                        </div>` : ''}
+                        <div class="total-row grand-total">
+                            <span>GRAND TOTAL:</span>
+                            <span>${formatPrice(grandTotal)}</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 24px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                        <h4 style="color: #667eea; margin-bottom: 12px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Payment Terms:</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: clamp(0.875rem, 2vw, 1rem);">
+                            <li>50% deposit required to begin work</li>
+                            <li>Remaining 50% due upon project completion</li>
+                            <li>Monthly services billed at the beginning of each month</li>
+                            <li>Payment accepted via bank transfer, PayPal, or credit card</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            quotationHTML += `
+                <div style="margin-top: 20px; text-align: center; color: #666; padding: 16px; font-size: clamp(0.85rem, 2vw, 0.95rem);">
+                    <p>This quotation is valid for 30 days from the date of issue.</p>
+                    <p style="margin-top: 8px;">Thank you for considering our services!</p>
+                </div>
+            `;
+
+            document.getElementById('quotationContent').innerHTML = quotationHTML;
+            document.getElementById('quotationOutput').classList.remove('hidden');
+            
+            // Smooth scroll to quotation
+            setTimeout(() => {
+                document.getElementById('quotationOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function copyQuotation() {
+            const quotationText = document.getElementById('quotationContent').innerText;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(quotationText).then(() => {
+                    showNotification('✅ Quotation copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(quotationText);
+                });
+            } else {
+                fallbackCopy(quotationText);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showNotification('✅ Quotation copied to clipboard!');
+            } catch (err) {
+                showNotification('⚠️ Please select and copy manually');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showNotification(message) {
+            if (window.confirm) {
+                alert(message);
+            }
+        }
+
+        function downloadQuotation() {
+            const clientName = document.getElementById('clientName').value;
+            const brandName = document.getElementById('brandName').value;
+            const quotationContent = document.getElementById('quotationContent');
+            
+            // Show loading state
+            const downloadBtn = event.target;
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<span class="loading-text">Generating PDF</span>';
+            downloadBtn.disabled = true;
+            
+            // Clone the content for PDF generation
+            const clonedContent = quotationContent.cloneNode(true);
+            clonedContent.style.width = '800px';
+            clonedContent.style.padding = '40px';
+            clonedContent.style.backgroundColor = 'white';
+            clonedContent.style.position = 'absolute';
+            clonedContent.style.left = '-9999px';
+            clonedContent.style.fontFamily = 'Arial, sans-serif';
+            document.body.appendChild(clonedContent);
+            
+            // Generate PDF using html2canvas and jsPDF
+            html2canvas(clonedContent, {
+                scale: 2,
+                useCORS: true,
+                logging: false,
+                backgroundColor: '#ffffff',
+                windowWidth: 800
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgWidth = 210; // A4 width in mm
+                const pageHeight = 297; // A4 height in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                // Generate filename
+                const filename = `Quotation_${brandName.replace(/\s+/g, '_')}_${Date.now().toString().slice(-6)}.pdf`;
+                
+                // Save the PDF
+                pdf.save(filename);
+                
+                // Cleanup
+                document.body.removeChild(clonedContent);
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+                
+                // Show success message
+                setTimeout(() => {
+                    showNotification('✅ PDF downloaded successfully!');
+                }, 100);
+            }).catch(error => {
+                console.error('PDF generation error:', error);
+                document.body.removeChild(clonedContent);
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+                showNotification('⚠️ Error generating PDF. Please try copying the quotation instead.');
+            });
+        }
+
+        // Prevent accidental form submission on Enter key in text inputs
+        document.querySelectorAll('input[type="text"], input[type="email"], input[type="number"]').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
